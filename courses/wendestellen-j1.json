@@ -1,0 +1,13 @@
+{
+  "id": "wendestellen-j1",
+  "titel": "Wendestellen berechnen",
+  "beschreibung": "Wendepunkte, Sattelpunkte und Wendetangenten berechnen.",
+  "themen": [
+    "differentialrechnung"
+  ],
+  "module": [
+    "wendestellen-berechnen"
+  ],
+  "aktuellesModul": "wendestellen-berechnen",
+  "ohneWiederholen": true
+}

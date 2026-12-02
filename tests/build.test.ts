@@ -67,11 +67,14 @@ describe('öffentlicher Build (Produktion)', () => {
       ['abitur-2028', ['trigonometrische-funktionen'], TRIG],
       // Nur zwei Abschnitte des Moduls
       ['umkehrfunktion-j1', ['zusammengesetzte-funktionen'], ['umkehrfunktion'], { umkehrfunktion: ['ueberpruefen', 'zusammenfassung'] }],
+      // Nur ein Modul mit allen Abschnitten
+      ['wendestellen-j1', ['differentialrechnung'], ['wendestellen-berechnen']],
     ];
+    const OHNE_WIEDERHOLEN = ['umkehrfunktion-j1', 'wendestellen-j1'];
     const erwartet = [
       'index.html', '404.html',
       ...KURSE.flatMap(([k, themen, module, auswahl]) => [
-        `kurs/${k}/index.html`, ...(k === 'umkehrfunktion-j1' ? [] : [`kurs/${k}/wiederholen/index.html`]), ...themen.map((t) => `kurs/${k}/thema/${t}/index.html`),
+        `kurs/${k}/index.html`, ...(OHNE_WIEDERHOLEN.includes(k) ? [] : [`kurs/${k}/wiederholen/index.html`]), ...themen.map((t) => `kurs/${k}/thema/${t}/index.html`),
         // Unterbereiche mit Modulen im Kurs bekommen eigene Seiten (Vektorgeometrie: „Vektoren“, „Geraden“ und „Ebenen“)
         ...(k === 'abitur-2027' ? ['kurs/abitur-2027/thema/vektorgeometrie/vektoren/index.html', 'kurs/abitur-2027/thema/vektorgeometrie/geraden/index.html', 'kurs/abitur-2027/thema/vektorgeometrie/ebenen/index.html'] : []),
         ...module.flatMap((m) => [

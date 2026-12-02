@@ -18,6 +18,8 @@ Zu Sitzungsbeginn lesen. Wird bei jeder Freigabe aktualisiert (Datum, Modulzahl,
 
 - Entwürfe `extremstellen-berechnen` und `wendestellen-berechnen` (02.12.2026, freigegeben, im Basiskurs nach `kurvendiskussion`, Lauf noch abzufragen): Details und offene Punkte in `docs/themen/differentialrechnung.md`. `npm run check` grün (125 Dateien, 2630 Tests), Browserprüfung bei 320, 360, 390, 768 und 1100 px, Vorschau als ZIP an die Lehrkraft.
 
+- `entwurf/kurs-wendestellen-j1` (02.12.2026, Entwurf): Neuer Kurs `wendestellen-j1` nur mit dem Modul `wendestellen-berechnen` (alle vier Abschnitte, ohne „Wiederholen und Üben“), für das Arbeitsblatt Wendepunkte der Vertretungsstunde J1. Tests in `tests/build.test.ts` und `tests/veroeffentlichung.test.tsx`. Freigabe steht aus.
+
 ## Nächste Schritte
 
 
