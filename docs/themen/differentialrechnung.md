@@ -170,14 +170,14 @@ Lücken (nicht stillschweigend gefüllt): Zu Polynomgleichungen und Exponentialg
 
 Offen: Bestätigung der Lehrkraft für die Gruppierung in sechs Bereiche, die Verweise, die ergänzten Aussagen 36 und 37 und die Kontrollaufgaben mit eigenen Zahlen.
 
-### Entwürfe `extremstellen-berechnen` und `wendestellen-berechnen` (02.12.2026, Entwurf, nicht freigegeben)
+### Entwürfe `extremstellen-berechnen` und `wendestellen-berechnen` (02.12.2026, freigegeben, Lauf und Live-Prüfung ausstehend)
 
 Anlass: In der Differentialrechnung fehlte ein Kapitel, das Extrem- und Wendepunkte exakt berechnen lässt (BPE 12.6). Die Lehrkraft entschied: zwei Module zwischen `kurvendiskussion` und `ausfuehrliche-kurvendiskussion`, zunächst nur die Rechenmodule (Wertemenge und Deuten im Sachzusammenhang, BPE 12.7 und 12.8, später als eigenes Paket), Grundlage Arbeitsblatt 8 „Kurvenuntersuchung“, keine weiteren Blätter. Alle Funktionen und Zahlen sind eigen, Zahlen und Aufgaben des Blatts sind nicht im Repository.
 
 - `extremstellen-berechnen` (BPE 12.6, 12.7): Erklären (vier Schritte, lokal und global, wenn f″ nicht entscheidet, Verfahrenswahl für f′(x) = 0: Ausklammern, Nullprodukt, pq-Formel, Faktor e^x), Entdecken (zwei Vermutungsfragen mit Beobachtung, Extremwertlabor mit Intervallreglern und Kandidatentabelle), Überprüfen (5 Aufgaben mit Fehlerbildern, 3 Auswahlfragen), Zusammenfassung. Bibliothek `src/lib/extremwerte.ts`, Tests `tests/extremstellen-berechnen-modul.test.tsx`, `tests/extremwerte.test.ts`.
 - `wendestellen-berechnen` (BPE 12.6): Erklären (Ablauf mit f‴, Wendetangente, Sattelpunkt, f‴ = 0), Entdecken (Lage der Tangente zu K_f, größte und kleinste Steigung auf einem Intervall, Tangentenlabor), Überprüfen (4 Aufgaben mit Fehlerbildern, 3 Auswahlfragen), Zusammenfassung. Bibliothek `src/lib/tangentenlage.ts`, Tests `tests/wendestellen-berechnen-modul.test.tsx`, `tests/tangentenlage.test.ts`.
 - Entscheidungen: Gleichungswerkzeuge Ausklammern, Nullprodukt, pq-Formel und e^x-Faktor im ersten Modul, Substitution, Logarithmus und trigonometrische Gleichungen bleiben in `ausfuehrliche-kurvendiskussion` und `trigonometrische-gleichungen` (Verweis). Lösungsschritte nutzen Inline-Formeln, weil die abgesetzten Formeln in der Aufgabenbox bei 320 px nur etwa 143 px breit sind.
-- Noch nicht gemacht: Eintrag in `courses/abitur-2027.json`, Nummerierung der Folgemodule, Verweis in `ausfuehrliche-kurvendiskussion` auf die neuen Module (sichtbare Änderung eines freigegebenen Moduls), Aussagen und Kontrollaufgaben in der Ich-Kann-Liste Differentialrechnung (Nachtrag, wird vorher genannt), Anpassung `tests/build.test.ts` und `tests/veroeffentlichung.test.tsx` (63 auf 65 Module).
+- Eingetragen im Basiskurs `abitur-2027` direkt nach `grafisches-differenzieren` (Wunsch der Lehrkraft, vor `kurvendiskussion`; die Texte verlinken die Kurvendiskussion für die Bedingungen und setzen sie nicht als bekannt voraus, `wendestellen-berechnen` nutzt aber Krümmung aus ihr). Module 65. Noch nicht gemacht: Verweis in `ausfuehrliche-kurvendiskussion` auf die neuen Module (sichtbare Änderung eines freigegebenen Moduls), Aussagen und Kontrollaufgaben in der Ich-Kann-Liste Differentialrechnung (Nachtrag, wird vorher genannt).
 
 ### Offene Entscheidungen der Lehrkraft in der Differentialrechnung (Stand 28.10.2026)
 

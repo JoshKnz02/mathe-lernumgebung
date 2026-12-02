@@ -4,7 +4,7 @@ Zu Sitzungsbeginn lesen. Wird bei jeder Freigabe aktualisiert (Datum, Modulzahl,
 
 ## Stand (14.11.2026)
 
-- Kurs `abitur-2027` (Basiskurs) hat 63 Module, `abitur-2028` sechs. Letzter Lauf „Veröffentlichen“: 92 (Modul `flaechen-volumen`), grün. Danach freigegeben: `uebungsaufgaben-ebenen` (14.11.2026, Lauf noch abzufragen).
+- Kurs `abitur-2027` (Basiskurs) hat 65 Module, `abitur-2028` sechs. Letzter Lauf „Veröffentlichen“: 92 (Modul `flaechen-volumen`), grün. Danach freigegeben: `uebungsaufgaben-ebenen` (14.11.2026, Lauf noch abzufragen).
 - Vektorgeometrie: Unterbereich Vektoren 8, Geraden 7, Ebenen 10 Module freigegeben (zuletzt `problemloesen-vektorgeometrie`, 15.11.2026, Lauf noch abzufragen) (zuletzt `flaechen-volumen`, Lauf 92, und `uebungsaufgaben-ebenen`). Plan und Zuschnitt: `docs/themen/vektorgeometrie.md`, `geraden.md`, `ebenen.md`.
 - Dokumentation seit 14.11.2026 gegliedert: `CLAUDE.md` (allgemeine Regeln, wird immer geladen), `docs/FACHREGELN.md` (Regeln je Themenbereich), `docs/ARBEITSWEISE.md` (Prüfung, Skripte), `docs/ENTWICKLUNG.md` (Technik, Tests, Daten), `docs/themen/*.md` (Modulhistorie), `docs/archiv.md` (überholt).
 - Hinweis zu „Live-Prüfung steht aus“: Es gilt für alle zuletzt freigegebenen Module, bis die Lehrkraft sie bestätigt (früher in jeder Überschrift vermerkt).
@@ -16,7 +16,7 @@ Zu Sitzungsbeginn lesen. Wird bei jeder Freigabe aktualisiert (Datum, Modulzahl,
 
 - `entwurf/kurs-abschnitte` (25.11.2026, von der Lehrkraft zur Veröffentlichung freigegeben): Kurse können je Modul Abschnitte auswählen (Feld `abschnitte`) und „Wiederholen und Üben“ ausblenden (Feld `ohneWiederholen`). Neuer Kurs `umkehrfunktion-j1` zeigt vom Modul `umkehrfunktion` nur Überprüfen und Zusammenfassung. Lauf noch abzufragen; Browserprüfung nur bei 375 und 1100 px (die zweite Änderung nur am Desktop).
 
-- Entwürfe `extremstellen-berechnen` und `wendestellen-berechnen` (02.12.2026, Branch `claude/gifted-mccarthy-mbi6yl`, nicht freigegeben, in keinem Kurs): Details und offene Punkte in `docs/themen/differentialrechnung.md`. `npm run check` grün (125 Dateien, 2630 Tests), Browserprüfung bei 320, 360, 390, 768 und 1100 px, Vorschau als ZIP an die Lehrkraft.
+- Entwürfe `extremstellen-berechnen` und `wendestellen-berechnen` (02.12.2026, freigegeben, im Basiskurs nach `grafisches-differenzieren`, Lauf noch abzufragen): Details und offene Punkte in `docs/themen/differentialrechnung.md`. `npm run check` grün (125 Dateien, 2630 Tests), Browserprüfung bei 320, 360, 390, 768 und 1100 px, Vorschau als ZIP an die Lehrkraft.
 
 ## Nächste Schritte
 

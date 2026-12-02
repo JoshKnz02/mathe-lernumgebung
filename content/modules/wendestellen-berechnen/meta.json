@@ -2,7 +2,7 @@
   "id": "wendestellen-berechnen",
   "titel": "Wendestellen berechnen",
   "thema": "differentialrechnung",
-  "status": "entwurf",
+  "status": "freigegeben",
   "beschreibung": "Wendepunkte, Sattelpunkte und Wendetangenten exakt bestimmen: f″(x) = 0 lösen, Kandidaten nachweisen, y-Koordinate und Steigung berechnen, dazu größte und kleinste Steigung auf einem Intervall.",
   "prinzipien": ["erklaeren", "entdecken", "ueberpruefen"],
   "bpe": ["12.6"],
