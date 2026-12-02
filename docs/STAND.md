@@ -16,7 +16,7 @@ Zu Sitzungsbeginn lesen. Wird bei jeder Freigabe aktualisiert (Datum, Modulzahl,
 
 - `entwurf/kurs-abschnitte` (25.11.2026, von der Lehrkraft zur Veröffentlichung freigegeben): Kurse können je Modul Abschnitte auswählen (Feld `abschnitte`) und „Wiederholen und Üben“ ausblenden (Feld `ohneWiederholen`). Neuer Kurs `umkehrfunktion-j1` zeigt vom Modul `umkehrfunktion` nur Überprüfen und Zusammenfassung. Lauf noch abzufragen; Browserprüfung nur bei 375 und 1100 px (die zweite Änderung nur am Desktop).
 
-- Entwürfe `extremstellen-berechnen` und `wendestellen-berechnen` (02.12.2026, freigegeben, im Basiskurs nach `grafisches-differenzieren`, Lauf noch abzufragen): Details und offene Punkte in `docs/themen/differentialrechnung.md`. `npm run check` grün (125 Dateien, 2630 Tests), Browserprüfung bei 320, 360, 390, 768 und 1100 px, Vorschau als ZIP an die Lehrkraft.
+- Entwürfe `extremstellen-berechnen` und `wendestellen-berechnen` (02.12.2026, freigegeben, im Basiskurs nach `kurvendiskussion`, Lauf noch abzufragen): Details und offene Punkte in `docs/themen/differentialrechnung.md`. `npm run check` grün (125 Dateien, 2630 Tests), Browserprüfung bei 320, 360, 390, 768 und 1100 px, Vorschau als ZIP an die Lehrkraft.
 
 ## Nächste Schritte
 
