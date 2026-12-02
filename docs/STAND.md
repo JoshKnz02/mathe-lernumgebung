@@ -18,7 +18,7 @@ Zu Sitzungsbeginn lesen. Wird bei jeder Freigabe aktualisiert (Datum, Modulzahl,
 
 - Entwürfe `extremstellen-berechnen` und `wendestellen-berechnen` (02.12.2026, freigegeben, im Basiskurs nach `kurvendiskussion`, Lauf noch abzufragen): Details und offene Punkte in `docs/themen/differentialrechnung.md`. `npm run check` grün (125 Dateien, 2630 Tests), Browserprüfung bei 320, 360, 390, 768 und 1100 px, Vorschau als ZIP an die Lehrkraft.
 
-- `entwurf/kurs-wendestellen-j1` (02.12.2026, Entwurf): Neuer Kurs `wendestellen-j1` nur mit dem Modul `wendestellen-berechnen` (alle vier Abschnitte, ohne „Wiederholen und Üben“), für das Arbeitsblatt Wendepunkte der Vertretungsstunde J1. Tests in `tests/build.test.ts` und `tests/veroeffentlichung.test.tsx`. Freigabe steht aus.
+- `entwurf/kurs-wendestellen-j1` (02.12.2026, freigegeben, Lauf noch abzufragen): Neuer Kurs `wendestellen-j1` nur mit dem Modul `wendestellen-berechnen` (alle vier Abschnitte, ohne „Wiederholen und Üben“), für das Arbeitsblatt Wendepunkte der Vertretungsstunde J1. Tests in `tests/build.test.ts` und `tests/veroeffentlichung.test.tsx`. `npm run check` grün (125 Dateien, 2631 Tests), `npm run build` ohne Fehler, Browserprüfung der Kursseiten (Kursstart, Themenseite, Modul und alle vier Abschnitte) bei 320 und 1100 px: Seite nicht breiter als das Fenster, keine Formel- oder Konsolenfehler, kein Link in einen anderen Kurs, kein „Wiederholen und Üben“. Nur 320 und 1100 px geprüft (auf Wunsch der Lehrkraft), nicht 360, 390 und 768 px. Vorschau als ZIP an die Lehrkraft.
 
 ## Nächste Schritte
 
