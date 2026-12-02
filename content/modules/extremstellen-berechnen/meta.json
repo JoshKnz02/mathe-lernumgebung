@@ -1,0 +1,15 @@
+{
+  "id": "extremstellen-berechnen",
+  "titel": "Extremstellen berechnen",
+  "thema": "differentialrechnung",
+  "status": "entwurf",
+  "beschreibung": "Hoch- und Tiefpunkte exakt bestimmen: Ableitungen bilden, f′(x) = 0 lösen, Kandidaten nachweisen, y-Koordinate berechnen, dazu größter und kleinster Wert auf einem Intervall mit Randpunkten.",
+  "prinzipien": ["erklaeren", "entdecken", "ueberpruefen"],
+  "bpe": ["12.6", "12.7"],
+  "abschnitte": [
+    { "id": "erklaeren", "titel": "Erklären" },
+    { "id": "entdecken", "titel": "Entdecken" },
+    { "id": "ueberpruefen", "titel": "Überprüfen" },
+    { "id": "zusammenfassung", "titel": "Zusammenfassung" }
+  ]
+}
