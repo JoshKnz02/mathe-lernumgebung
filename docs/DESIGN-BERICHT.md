@@ -29,6 +29,14 @@ CLAUDE.md (Abschnitt Design) beschreibt einen dunklen Navigationsbereich und nen
 
 Siehe Übergabe im Chat (Tests, Kontraste, Breiten, Breitenprüfung aller Module vorher und nachher). Geprüft nur in Chromium (Playwright) in simulierten Fenstergrößen, nicht in Safari und nicht auf einem echten iPad.
 
+## Prüfergebnisse
+
+- `npm run check`-Bestandteile: Typprüfung ohne Fehler, 125 Testdateien mit 2631 Tests grün. `npm run build` ohne Fehler.
+- Kontraste (WCAG 2.2 AA) für alle verwendeten Farbpaare nachgerechnet, alle bestanden (Kontrollkontur 3,87:1, Weiß auf Primär 6,26:1).
+- Pilotseite bei 320, 390, 768, 1024, 1180, 1199, 1200 und 1440 px: keine Überbreite, Seitenleiste ab 1200 px fest, darunter Drawer, keine Bedienelemente unter 44 px Höhe, keine Konsolenfehler.
+- Drawer: Fokus beim Öffnen auf „Schließen“, Escape schließt, Fokus kehrt zu „Menü“ zurück.
+- Breitenprüfung aller 276 Modulseiten (alle Hilfen, Lösungswege und Beobachtungen aufgeklappt) bei 320 und 360 px, alter gegen neuen Stand: überbreite Formeln 138 → 101 (320 px) und 80 → 52 (360 px), keine Seite mit mehr überbreiten Formeln als vorher. Überbreite Seiten: vorher `aenderungsraten/ueberpruefen` und `uebungsaufgaben-geraden/problemloesen`, nachher nur noch `uebungsaufgaben-geraden/problemloesen` (bekannt). Der Titel von `modellierungsaufgaben` war mit der neuen Überschriftgröße zu breit und wird jetzt silbengerecht getrennt.
+
 ## Offen
 
 - Safari auf dem iPad und Textvergrößerung auf 200 % nicht geprüft.

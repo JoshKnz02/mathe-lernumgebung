@@ -227,6 +227,8 @@ code { background: var(--color-surface-subtle); padding: 0.1em 0.35em; border-ra
 @media (max-width: 47.99rem) {
   .kopf-kurs { display: none; }
   h1 { font-size: 1.75rem; line-height: 2.25rem; }
+  /* Lange Wörter wie „Anwendungsaufgaben“ passen bei 320 px nicht in eine Zeile: silbengerecht trennen statt die Seite zu verbreitern. */
+  h1, h2 { hyphens: auto; overflow-wrap: break-word; }
   .inhalt { padding-top: var(--space-5); }
 }
 
