@@ -58,6 +58,13 @@ const Pfeil = () => (
   </svg>
 );
 
+/** Drei Striche vor der Beschriftung „Menü“ (dekorativ, die Schaltfläche ist beschriftet). */
+const MenueSymbol = () => (
+  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" focusable="false">
+    <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
+  </svg>
+);
+
 function KursNavigationsleiste({ nav, route }: { nav: KursNavigation; route: Route }) {
   const basis = useId();
   const aktuellesModul = route.art === 'modul' ? route.modul : null;
@@ -183,7 +190,59 @@ export function AppInhalt({ inhalt, route, entwuerfe, lader, bauInfo }: AppProps
 
   const [menueOffen, setMenueOffen] = useState(false);
   const hauptRef = useRef<HTMLElement>(null);
+  const menueKnopfRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const erster = useRef(true);
+  /** Schließt den Drawer und gibt den Fokus an die Menüschaltfläche zurück (Escape, Hintergrund, „Schließen“). */
+  const fokusZurueck = useRef(false);
+  const menueSchliessen = () => {
+    fokusZurueck.current = true;
+    setMenueOffen(false);
+  };
+  // Erst nach dem Rendern ist die Kopfzeile wieder bedienbar (inert entfernt), dann kann die Schaltfläche den Fokus bekommen.
+  useEffect(() => {
+    if (!menueOffen && fokusZurueck.current) {
+      fokusZurueck.current = false;
+      menueKnopfRef.current?.focus();
+    }
+  }, [menueOffen]);
+
+  // Drawer unter 1200 px: Fokus hinein, Tab bleibt im Drawer, Escape schließt. Wird das Fenster breiter, schließt er sich.
+  useEffect(() => {
+    if (!menueOffen || typeof window.matchMedia !== 'function') return;
+    const schmal = window.matchMedia('(max-width: 74.99rem)');
+    if (!schmal.matches) {
+      setMenueOffen(false);
+      return;
+    }
+    const nav = navRef.current;
+    nav?.querySelector<HTMLElement>('.nav-schliessen')?.focus();
+    const taste = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        menueSchliessen();
+      } else if (e.key === 'Tab' && nav) {
+        const ziele = [...nav.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+        const erstes = ziele[0];
+        const letztes = ziele[ziele.length - 1];
+        if (!erstes || !letztes) return;
+        if (e.shiftKey && document.activeElement === erstes) {
+          e.preventDefault();
+          letztes.focus();
+        } else if (!e.shiftKey && document.activeElement === letztes) {
+          e.preventDefault();
+          erstes.focus();
+        }
+      }
+    };
+    const breiter = () => !schmal.matches && setMenueOffen(false);
+    document.addEventListener('keydown', taste);
+    schmal.addEventListener('change', breiter);
+    return () => {
+      document.removeEventListener('keydown', taste);
+      schmal.removeEventListener('change', breiter);
+    };
+  }, [menueOffen]);
   useEffect(() => {
     setMenueOffen(false);
     document.title = `${seitenTitel(route, nav, inhalt)} – Mathe-Lernumgebung`.replace(/^ – /, '');
@@ -237,32 +296,40 @@ export function AppInhalt({ inhalt, route, entwuerfe, lader, bauInfo }: AppProps
       >
         Zum Inhalt springen
       </a>
-      <header className="kopf">
-        <Link className="marke" zu={nav ? { art: 'kurs', kurs: nav.kurs.id } : { art: 'start' }}>
-          Mathe-Lernumgebung
-        </Link>
-        <div className="kopf-rechts">
-          {nav && <span className="kopf-kurs">{nav.kurs.titel}</span>}
+      <header className="kopf" inert={menueOffen || undefined}>
+        <div className="kopf-links">
           {nav && (
-            <button type="button" className="menue-knopf" aria-expanded={menueOffen} aria-controls="kursnavigation" onClick={() => setMenueOffen((o) => !o)}>
+            <button type="button" ref={menueKnopfRef} className="menue-knopf" aria-expanded={menueOffen} aria-controls="kursnavigation" onClick={() => setMenueOffen((o) => !o)}>
+              <MenueSymbol />
               Menü
             </button>
           )}
+          <Link className="marke" zu={nav ? { art: 'kurs', kurs: nav.kurs.id } : { art: 'start' }}>
+            Mathe-Lernumgebung
+          </Link>
         </div>
+        <div className="kopf-rechts">{nav && <span className="kopf-kurs">{nav.kurs.titel}</span>}</div>
       </header>
       {entwuerfe && (
-        <div className="vorschau-band" role="note">
+        <div className="vorschau-band" role="note" inert={menueOffen || undefined}>
           <Abzeichen art="warnung">Vorschau</Abzeichen> Diese Ansicht enthält Entwürfe und ist nicht veröffentlicht.
           {bauInfo && <span className="bau-info"> {bauInfo}</span>}
         </div>
       )}
       <div className={`rahmen${nav ? ' rahmen-mit-navigation' : ''}`}>
         {nav && (
-          <nav id="kursnavigation" className={`navigation${menueOffen ? ' navigation-offen' : ''}`} aria-label="Kursnavigation">
+          <nav id="kursnavigation" ref={navRef} className={`navigation${menueOffen ? ' navigation-offen' : ''}`} aria-label="Kursnavigation">
+            <div className="nav-kopf">
+              <span className="nav-kopf-titel">{nav.kurs.titel}</span>
+              <button type="button" className="nav-schliessen" onClick={menueSchliessen}>
+                Schließen
+              </button>
+            </div>
             <KursNavigationsleiste nav={nav} route={route} />
           </nav>
         )}
-        <main id="inhalt" ref={hauptRef} tabIndex={-1} className="inhalt">
+        {nav && menueOffen && <div className="nav-hintergrund" aria-hidden="true" onClick={menueSchliessen} />}
+        <main id="inhalt" ref={hauptRef} tabIndex={-1} className="inhalt" inert={menueOffen || undefined}>
           {seite}
         </main>
       </div>

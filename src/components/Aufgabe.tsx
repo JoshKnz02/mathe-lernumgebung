@@ -123,9 +123,9 @@ export function Aufgabe({ nummer, titel, children, felder, hilfen, loesung, beiE
         )}
         <div className="aufgabe-knoepfe">
           <button type="submit" className="knopf">
-            Prüfen
+            Antwort prüfen
           </button>
-          <span role="status" className="aufgabe-ergebnis">
+          <span role="status" className={`aufgabe-ergebnis${fertig ? (alle === felder.length ? ' ergebnis-richtig' : ' ergebnis-teil') : ''}`}>
             {fertig ? (alle === felder.length ? 'Alles richtig.' : `${alle} von ${felder.length} richtig.`) : ''}
           </span>
         </div>

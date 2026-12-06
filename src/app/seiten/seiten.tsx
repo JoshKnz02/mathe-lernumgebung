@@ -247,7 +247,7 @@ function Abschnittsfolge({ modul, aktiv, zu }: { modul: ModulMeta; aktiv: string
   if (!zurueck && !weiter) return null;
   return (
     <nav className="modul-folge abschnittsfolge" aria-label="Weitere Abschnitte">
-      {zurueck ? <Link zu={zu(zurueck.id)}>← {zurueck.titel}</Link> : <span />}
+      {zurueck ? <Link className="knopf-zweit" zu={zu(zurueck.id)}>← {zurueck.titel}</Link> : <span />}
       {weiter ? <Link className="knopf" zu={zu(weiter.id)}>Weiter: {weiter.titel} →</Link> : <span />}
     </nav>
   );

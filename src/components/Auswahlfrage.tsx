@@ -59,9 +59,9 @@ export function Auswahlfrage({ nummer, titel, children, optionen, erklaerung, be
         </fieldset>
         <div className="aufgabe-knoepfe">
           <button type="submit" className="knopf" disabled={gewaehlt === null}>
-            Prüfen
+            Antwort prüfen
           </button>
-          <span role="status" className={`aufgabe-ergebnis${urteil === 'richtig' ? ' ergebnis-richtig' : ''}`}>
+          <span role="status" className={`aufgabe-ergebnis${urteil === 'richtig' ? ' ergebnis-richtig' : urteil === 'falsch' ? ' ergebnis-falsch' : ''}`}>
             {urteil === 'richtig' ? 'Richtig.' : urteil === 'falsch' ? 'Noch nicht richtig.' : ''}
           </span>
         </div>
