@@ -1,6 +1,6 @@
 # Änderungsbericht Design (DESIGN.md 1.1)
 
-Stand: 06.12.2026, Branch `claude/festive-hypatia-ef59bh`, Entwurf, nicht freigegeben.
+Stand: 06.12.2026, Branch `claude/festive-hypatia-ef59bh`, von der Lehrkraft am 06.12.2026 zur Veröffentlichung freigegeben.
 
 ## Umfang
 
